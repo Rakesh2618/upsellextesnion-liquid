@@ -1,0 +1,7 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/db/prisma";
+import { ApplicationError, errorResponse, requestIdFrom } from "@/lib/errors";
+import { analyticsEventSchema } from "@/lib/validation";
+import { verifyEmbeddedSession } from "@/lib/shopify";
+
+export async function POST(request: Request) { const requestId = requestIdFrom(request); try { const session = await verifyEmbeddedSession(request); const input = analyticsEventSchema.parse(await request.json()); const shop = await prisma.shop.findUnique({ where: { domain: session.shopDomain } }); if (!shop) throw new ApplicationError({ code: "SHOP_NOT_AUTHENTICATED", message: "Unknown shop", userMessage: "Reload the app from Shopify Admin.", retryable: true }, 401); const campaign = await prisma.campaign.findFirst({ where: { shopId: shop.id, publicId: input.campaignPublicId }, select: { id: true } }); if (!campaign) throw new ApplicationError({ code: "CAMPAIGN_NOT_FOUND", message: "Campaign unavailable", userMessage: "That campaign no longer exists.", retryable: false }, 404); await prisma.analyticsEvent.upsert({ where: { dedupeKey: `${shop.id}:${input.idempotencyKey}` }, create: { shopId: shop.id, campaignId: campaign.id, dedupeKey: `${shop.id}:${input.idempotencyKey}`, eventType: input.eventType, anonymousId: input.anonymousSessionId, occurredAt: new Date(input.occurredAt), payload: input }, update: {} }); return NextResponse.json({ accepted: true, requestId }, { status: 202 }); } catch (error) { return errorResponse(error, requestId); } }

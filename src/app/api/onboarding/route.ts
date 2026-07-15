@@ -1,0 +1,10 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { prisma } from "@/lib/db/prisma";
+import { ApplicationError, errorResponse, requestIdFrom } from "@/lib/errors";
+import { verifyEmbeddedSession } from "@/lib/shopify";
+
+const updateProgress = z.object({ currentStep: z.number().int().min(1).max(6), selectedGoal: z.string().trim().max(100).optional(), completedStep: z.number().int().min(1).max(6).optional() });
+async function requireShop(domain: string) { const shop = await prisma.shop.findUnique({ where: { domain } }); if (!shop) throw new ApplicationError({ code: "SHOP_NOT_AUTHENTICATED", message: "Unknown shop", userMessage: "Reload the app from Shopify Admin.", retryable: true }, 401); return shop; }
+export async function GET(request: Request) { const requestId = requestIdFrom(request); try { const session = await verifyEmbeddedSession(request); const shop = await requireShop(session.shopDomain); const progress = await prisma.onboardingProgress.upsert({ where: { shopId: shop.id }, update: {}, create: { shopId: shop.id } }); return NextResponse.json({ progress, requestId }); } catch (error) { return errorResponse(error, requestId); } }
+export async function PATCH(request: Request) { const requestId = requestIdFrom(request); try { const session = await verifyEmbeddedSession(request); const shop = await requireShop(session.shopDomain); const input = updateProgress.parse(await request.json()); const current = await prisma.onboardingProgress.upsert({ where: { shopId: shop.id }, update: {}, create: { shopId: shop.id } }); const completedSteps = input.completedStep && !current.completedSteps.includes(input.completedStep) ? [...current.completedSteps, input.completedStep] : current.completedSteps; const progress = await prisma.onboardingProgress.update({ where: { shopId: shop.id }, data: { currentStep: input.currentStep, selectedGoal: input.selectedGoal, completedSteps, completedAt: completedSteps.length === 6 ? new Date() : null } }); return NextResponse.json({ progress, requestId }); } catch (error) { return errorResponse(error, requestId); } }

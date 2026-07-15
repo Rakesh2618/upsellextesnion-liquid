@@ -1,0 +1,5 @@
+import { SupportForm } from "@/components/client-widgets";
+import { AppCard, PageHeader } from "@/components/ui";
+import { appConfig } from "@/lib/config";
+
+export default function SupportPage() { return <div className="page-stack"><PageHeader eyebrow="Contact support" title="Tell us what you need" description="Share enough detail for us to reproduce the issue. Sensitive credentials are never requested in this form." /><div className="support-grid"><AppCard title="Send a request" description="We store your request securely and route it through the configured support delivery adapter."><SupportForm /></AppCard><AppCard title="Before you send" description="A few details make support faster."><ul className="plain-list"><li>Include the affected campaign and storefront URL.</li><li>Describe expected and actual behavior.</li><li>Use screenshot metadata only; do not upload checkout or customer data.</li><li>App version: {appConfig.version}</li></ul><a className="text-link" href="/app/guides">Browse guides and FAQs →</a></AppCard></div></div>; }
