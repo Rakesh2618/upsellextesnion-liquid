@@ -1,0 +1,22 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "BundleBoost discounts"
+handle = "bundleboost-discount-engine"
+type = "function"
+uid = "24200a24-d9b6-3256-4076-5a8d8875ddf301d95926"
+description = "Applies server-configured bundle and quantity discounts to eligible cart lines."
+
+  [[extensions.targeting]]
+  target = "cart.lines.discounts.generate.run"
+  input_query = "src/cart_lines_discounts_generate_run.graphql"
+  export = "cart-lines-discounts-generate-run"
+
+  [[extensions.targeting]]
+  target = "cart.delivery-options.discounts.generate.run"
+  input_query = "src/cart_delivery_options_discounts_generate_run.graphql"
+  export = "cart-delivery-options-discounts-generate-run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"

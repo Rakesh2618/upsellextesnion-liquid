@@ -1,0 +1,53 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "f5257731a7400f43716f03b26dc83497"
+name = "BundleBoost – Upsells"
+application_url = "https://grunge-mourner-numbness.ngrok-free.dev"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-07"
+
+[access.admin]
+direct_api_mode = "online"
+embedded_app_direct_api_access = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,read_inventory,read_orders,write_discounts"
+[auth]
+redirect_urls = [
+  "https://grunge-mourner-numbness.ngrok-free.dev/api/auth",
+  "https://grunge-mourner-numbness.ngrok-free.dev/api/auth/callback"
+]
+
+[app_proxy]
+url = "https://grunge-mourner-numbness.ngrok-free.dev/api/storefront"
+subpath = "bundleboost"
+prefix = "apps"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/api/webhooks/app"
+
+[[webhooks.subscriptions]]
+topics = ["products/create", "products/update", "products/delete", "collections/create", "collections/update", "collections/delete"]
+uri = "/api/webhooks/catalog"
+
+[[webhooks.subscriptions]]
+topics = ["orders/create", "refunds/create"]
+uri = "/api/webhooks/orders"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "/api/webhooks/privacy"
+
+[discount.metafields.app.function-configuration]
+type = "json"
+name = "BundleBoost function configuration"
+description = "Versioned campaign configuration consumed by the BundleBoost Discount Function."
+access.admin = "merchant_read_write"
+access.storefront = "none"

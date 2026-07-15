@@ -1,0 +1,11 @@
+{% render 'bundleboost-widget', placement: 'cart', heading: block.settings.heading, product: nil, block_id: block.id %}
+{% schema %}
+{
+  "name": "Cart upsell",
+  "target": "section",
+  "javascript": "bundleboost.js",
+  "stylesheet": "bundleboost.css",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Complete your cart" }]
+}
+{% endschema %}

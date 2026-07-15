@@ -1,0 +1,26 @@
+{
+  "name": "upsell-bundle",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "extensions/*"
+  ],
+  "scripts": {
+    "shopify": "shopify",
+    "build": "shopify app build",
+    "dev": "shopify app dev",
+    "info": "shopify app info",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "test:functions": "pnpm --filter bundleboost-discount-engine test && pnpm --filter bundleboost-cart-transform-engine test",
+    "typegen:functions": "pnpm --filter bundleboost-discount-engine typegen && pnpm --filter bundleboost-cart-transform-engine typegen"
+  },
+  "trustedDependencies": [
+    "@shopify/plugin-cloudflare"
+  ],
+  "author": "ubuntu",
+  "private": true,
+  "devDependencies": {
+    "pnpm": "^10.24.0"
+  }
+}

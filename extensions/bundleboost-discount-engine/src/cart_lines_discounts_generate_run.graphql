@@ -1,0 +1,22 @@
+query CartInput {
+  cart {
+    lines {
+      id
+      quantity
+      campaignPublicId: attribute(key: "_campaign_public_id") {
+        value
+      }
+      cost {
+        subtotalAmount {
+          amount
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+    metafield(namespace: "$app:bundleboost", key: "function-configuration") {
+      value
+    }
+  }
+}

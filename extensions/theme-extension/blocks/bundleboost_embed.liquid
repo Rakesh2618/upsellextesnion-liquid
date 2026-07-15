@@ -1,0 +1,17 @@
+<script>
+  window.BundleBoostStorefront = window.BundleBoostStorefront || {
+    appProxyBase: {{ routes.root_url | append: 'apps/bundleboost' | json }},
+    locale: {{ request.locale.iso_code | json }},
+    currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+    editor: {{ request.design_mode | json }}
+  };
+</script>
+{% schema %}
+{
+  "name": "BundleBoost runtime",
+  "target": "body",
+  "javascript": "bundleboost.js",
+  "stylesheet": "bundleboost.css",
+  "settings": []
+}
+{% endschema %}

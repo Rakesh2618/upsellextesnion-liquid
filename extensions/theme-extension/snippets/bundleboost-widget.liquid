@@ -1,0 +1,14 @@
+<div
+  class="bundleboost-widget"
+  data-bundleboost-widget
+  data-bundleboost-placement="{{ placement }}"
+  data-bundleboost-product-id="{% if product %}gid://shopify/Product/{{ product.id }}{% endif %}"
+  data-bundleboost-variant-id="{% if product and product.selected_or_first_available_variant %}gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}{% endif %}"
+  data-bundleboost-heading="{{ heading | escape }}"
+  data-bundleboost-block-id="{{ block_id }}"
+  aria-live="polite"
+>
+  <div class="bundleboost-widget__loading" aria-label="Loading offer">
+    <span></span><span></span><span></span>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+query CartTransformRunInput {
+  cart {
+    lines {
+      id
+      quantity
+      campaignPublicId: attribute(key: "_campaign_public_id") {
+        value
+      }
+      bundleInstanceId: attribute(key: "_bundle_instance_id") {
+        value
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<div class="bundleboost-progress" data-bundleboost-progress aria-live="polite" hidden>
+  <span class="bundleboost-progress__bar"><span></span></span>
+  <p>{{ block.settings.message }}</p>
+</div>
+{% schema %}
+{
+  "name": "Cart progress bar",
+  "target": "section",
+  "javascript": "bundleboost.js",
+  "stylesheet": "bundleboost.css",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [{ "type": "text", "id": "message", "label": "Progress message", "default": "Add more to unlock your offer" }]
+}
+{% endschema %}

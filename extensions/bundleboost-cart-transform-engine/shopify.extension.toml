@@ -1,0 +1,21 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "BundleBoost cart transform"
+handle = "bundleboost-cart-transform-engine"
+type = "function"
+uid = "f909ca70-5360-8ca2-4736-34b18198c3c039c7497c"
+description = "Reserved for Shopify-supported bundle presentation transforms."
+
+  [[extensions.targeting]]
+  target = "cart.transform.run"
+  input_query = "src/cart_transform_run.graphql"
+  export = "cart-transform-run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+  [extensions.ui.paths]
+  create = "/"
+  details = "/"

@@ -1,0 +1,9 @@
+{
+  "bundleboost": {
+    "loading": "Loading offer",
+    "add": "Add bundle to cart",
+    "adding": "Adding bundle",
+    "added": "Added to cart",
+    "unavailable": "This offer is currently unavailable"
+  }
+}

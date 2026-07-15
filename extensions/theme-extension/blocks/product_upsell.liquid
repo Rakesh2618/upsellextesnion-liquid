@@ -1,0 +1,11 @@
+{% render 'bundleboost-widget', placement: 'product', heading: block.settings.heading, product: product, block_id: block.id %}
+{% schema %}
+{
+  "name": "Product upsell",
+  "target": "section",
+  "javascript": "bundleboost.js",
+  "stylesheet": "bundleboost.css",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "A thoughtful add-on" }]
+}
+{% endschema %}
